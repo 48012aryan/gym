@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="../css/login.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="../images/protein.png">
+
+
+
+    <title>login</title>
+
+</head>
+
+<body>
+
+    <script type="module">
+
+    </script>
+
+
+    <div class="login-container">
+
+        <h1 id="h1">Login</h1>
+        <form>
+            <div class="input-group">
+                <label for="username">Username <i class="fa-solid fa-user"></i></label>
+                <input class="input" type="text" id="username" name="username" required placeholder="Enter name">
+            </div>
+            <div class="input-group">
+                <label for="password">Password <i class="fa-solid fa-passport"></i></label>
+                <input class="input" type="password" id="password" name="password" required
+                    placeholder="Enter password">
+            </div>
+            <div class="divbtn"><button type="submit" id="btnLogin" class="btn">Login</button></div>
+
+
+        </form>
+    </div>
+
+    <script type="module">
+        document.querySelector('#btnLogin').addEventListener("click", (e) => {
+            e.preventDefault();
+            const userName = document.querySelector("#username").value;
+            const password = document.querySelector("#password").value;
+            console.log({ userName, password })
+
+            if (userName === "admin" && password === "admin") {
+                window.location.assign("/admin/index.html");
+            }
+        });
+    </script>
+</body>
+
+</html>

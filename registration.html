@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="icon" type="image/svg+xml" href="images/protein.png">
+    <link rel="stylesheet" href="css/registration.css">
+    <title>Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-image: url(/images/ragistrationimg.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            border-radius: 50px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            margin-top: 150px;
+            margin-left: 530px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-family: "Montserrat", sans-serif;
+
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"] {
+            font-family: "Montserrat", sans-serif;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+        }
+
+        .rebtn {
+            margin-left: 170px;
+            margin-top: 20px;
+            width: 100px;
+            padding: 13px;
+            border: none;
+            border-radius: 30px;
+            background-color: rgb(96, 60, 60);
+            color: white;
+            font-size: 15px;
+        }
+
+        .rebtn:hover {
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        .input {
+            background-color: rgb(240, 225, 225);
+            opacity: 0.8;
+        }
+
+        .container h2 {
+            font-size: 30px;
+            margin-top: -10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Register</h2>
+        <form action="/submit_registration" method="POST" id="RegisterForm">
+            <div class="form-group">
+                <label for="username">Username : </label>
+                <input type="text" id="username" name="username" required placeholder="Enter the confirm password">
+            </div>
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="FullName" required placeholder="Enter the name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required placeholder="Enter the email">
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required placeholder="Enter the password">
+            </div>
+            <div class="form-group">
+                <label for="mobile">Mobile :</label>
+                <input type="text" id="mobile" name="mobile" required placeholder="Enter the confirm password">
+            </div>
+            <div class="form-group">
+                <button class="rebtn" type="submit" class="submit-btn">Register</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+
+        document.querySelector('.rebtn').addEventListener("click", (e) => {
+
+            e.preventDefault();
+
+            const form = document.getElementById('RegisterForm');
+            const formData = new FormData(form);
+
+            console.log(formData);
+
+            for (var pair of formData.entries()) {
+                console.log(pair[0] + ': ' + pair[1]);
+            }
+
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            fetch('http://localhost:8000/api/v1/users/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data) // Send the form data as JSON
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json(); // Parse JSON response
+                })
+                .then(result => {
+                    console.log('Success:', result);
+
+                    window.location.href = "login.html";
+                    // You can handle the success response here (e.g., show a message or redirect)
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Handle error
+                });
+
+
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>

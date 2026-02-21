@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/manageproduct.css">
+    <link rel="icon" type="image/svg+xml" href="../images/protein.png">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1 id="page-title">Add Product</h1>
+        </header>
+
+        <!-- Add/Update Product Form -->
+        <section class="product-form-section">
+            <form id="product-form">
+                <!-- Product Name -->
+                <label class="label" for="product-name">Product Name:</label>
+                <input type="text" id="product-name" name="product-name" placeholder="Enter product name" required>
+
+                <!-- Price -->
+                <label for="product-price">Price:</label>
+                <input type="number" id="product-price" name="product-price" placeholder="Enter product price" required>
+
+                <!-- Image URL -->
+                <label for="product-image">Image URL:</label>
+                <input type="text" id="product-image" name="product-image" placeholder="Enter product image URL"
+                    required>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn" id="submit-btn">Save Product</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // Function to extract URL parameters
+        function getURLParameter(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        // Check if we're in edit mode and populate the form
+        window.onload = function () {
+            const mode = getURLParameter('mode');
+            const productId = getURLParameter('productId');
+
+            if (mode === 'edit' && productId) {
+                // Change the title and button text for edit mode
+                document.getElementById('page-title').textContent = 'Update Product';
+                document.getElementById('submit-btn').textContent = 'Update Product';
+
+                GetProductById(productId);
+            }
+        };
+
+        async function GetProductById(productId) {
+            const requestOptions = {
+                method: "GET",
+                redirect: "follow"
+            };
+
+            try {
+                // Fetch the product data using productId
+                const response = await fetch(`http://localhost:8000/api/v1/admin/product/${productId}`, requestOptions);
+                const products = await response.json();
+                console.log(products)
+                // Populate the form with the fetched product data
+                document.getElementById('product-name').value = products.data.Name;
+                document.getElementById('product-price').value = products.data.Price;
+                document.getElementById('product-image').value = products.data.ImageUrl;
+            } catch (error) {
+                console.error('Error fetching product:', error)
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('product-form').addEventListener('submit', async function (event) {
+            event.preventDefault();  // Prevent the default form submission
+
+            const mode = getURLParameter('mode');
+            const productId = getURLParameter('productId');
+
+            // Get form data
+            const productData = {
+                name: document.getElementById('product-name').value,
+                price: document.getElementById('product-price').value,
+                imageUrl: document.getElementById('product-image').value
+            };
+
+            // Determine whether to POST (add) or PUT (update) based on mode
+            try {
+                if (mode === 'edit' && productId) {
+                    await addUpdateProduct(`http://localhost:8000/api/v1/admin/product/${productId}`, 'PUT', productData);
+                } else {
+                    await addUpdateProduct(`http://localhost:8000/api/v1/admin/product`, 'POST', productData);
+                }
+                window.location.href = '/admin/index.html';
+            } catch (error) {
+                console.error('Error updating product:', error)
+            }
+        });
+
+        async function addUpdateProduct(url, method, productData) {
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(productData)
+                });
+                const products = await response.json();
+                return products;
+            } catch (error) {
+                console.error('Error adding/updated product:', error)
+            }
+        }
+    </script>
+
+</body>
+
+</html>

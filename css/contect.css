@@ -1,0 +1,81 @@
+.btn:hover {
+    opacity: 0.9;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+body {
+    background-image: url(/images/contectimg.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.contact-container {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    max-width: 500px;
+    margin-top: 160px;
+    margin-left: 570px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: black;
+    font-family: "Montserrat", sans-serif;
+}
+
+.form-group {
+    margin-bottom: 15px;
+
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: black;
+    font-weight: bold;
+    font-family: "Montserrat", sans-serif;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 15px;
+    border-radius: 20px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.contectbtn {
+    margin-left: 150px;
+    width: 100px;
+    padding: 13px;
+    border: none;
+    border-radius: 30px;
+    background-color: rgb(96, 60, 60);
+    color: white;
+    font-size: 15px;
+}
+
+.input {
+    background-color: rgb(240, 225, 225);
+    opacity: 0.8;
+}
+
+.textarea {
+    background-color: rgb(240, 225, 225);
+    opacity: 0.8;
+}

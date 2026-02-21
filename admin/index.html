@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listing </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="../images/protein.png">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1> Product Management</h1>
+        </header>
+
+        <section class="product-list-section">
+            <h2>Product List</h2>
+            <button class="btn" onclick="window.location.assign('/admin/manageproduct.html')">Add</button>
+            <!-- Table to display products -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="product-table-body">
+                </tbody>
+            </table>
+
+        </section>
+    </div>
+
+    <script>
+        // Function to call the API and get products
+        async function fetchProducts() {
+            try {
+                const requestOptions = {
+                    method: "GET",
+                    redirect: "follow"
+                };
+
+                // Replace the URL with your actual API endpoint
+                const response = await fetch('http://localhost:8000/api/v1/admin/product', requestOptions);
+                const products = await response.json();
+
+                // Call function to populate the table with fetched products
+                populateTable(products?.data);
+            } catch (error) {
+                console.error('Error fetching products:', error);
+            }
+        }
+
+        // Function to populate the table dynamically
+        function populateTable(products) {
+            const tableBody = document.getElementById('product-table-body');
+            tableBody.innerHTML = '';  // Clear any existing rows
+
+            products.forEach((product, index) => {
+                // Create a new row for each product
+                const row = document.createElement('tr');
+
+                // Create the cells for the product details
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${product.Name}</td>
+                    <td>Rs ${product.Price}</td>
+                    <td>
+                        <button class="edit-btn" onclick="editProduct('${product._id}')">Edit</button>
+                        <button class="delete-btn" onclick="deleteProduct('${product._id}')">Delete</button>
+                    </td>
+                `;
+
+                // Append the row to the table body
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Functions to handle Edit and Delete (stub functions, can be extended)
+        function editProduct(productId) {
+            console.log('Edit product with ID:', productId);
+            // Implement the logic to handle editing the product
+
+            // You can pass productId or any other details as URL parameters
+            const editPageUrl = `manageproduct.html?mode=edit&productId=${productId}`;
+
+            // Redirect to the add/update page
+            window.location.href = editPageUrl;
+        }
+
+        async function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete?')) {
+                try {
+                    const response = await fetch(`http://localhost:8000/api/v1/admin/product/${productId}`, {
+                        method: "DELETE",
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                    });
+                    const products = await response.json();
+
+                    window.location.reload();
+                } catch (error) {
+                    console.error('Error deleting product:', error)
+                }
+            }
+        }
+
+        // Fetch products when the page loads
+        window.onload = fetchProducts;
+    </script>
+
+</body>
+
+</html>

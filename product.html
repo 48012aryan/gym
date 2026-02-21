@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="icon" type="image/svg+xml" href="images/protein.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/product.css" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>product</title>
+    <style>
+        h1 {
+            margin-top: 90px;
+            text-align: center;
+            color: rgb(103, 67, 67);
+            font-family: "Poppins", sans-serif;
+            font-size: 45px;
+        }
+
+        .h3 {
+            color: #91826a;
+            font-size: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+
+
+        <div class="nav">
+            <img class="logo" src="images/logo-no-background.png">
+            <a href="login.html"><button class="btn"> Login</button></a>
+            <ul class="ul">
+                <li><a href="index.html">home</a></li>
+                <li><a href="#">product</a></li>
+                <li><a href="about.html">about us</a></li>
+                <li><a href="contect.html">contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            dgfwgf
+        </div>
+
+        <div>
+            <h1 class="h1">"strength is in every scoop."</h1>
+        </div>
+
+        <div class="maindiv1">
+
+        </div>
+    </header>
+
+    <script>
+
+        // Function to call the API and get products
+        async function fetchProducts() {
+            try {
+                const requestOptions = {
+                    method: "GET",
+                    redirect: "follow"
+                };
+
+                // Replace the URL with your actual API endpoint
+                const response = await fetch('http://localhost:8000/api/v1/admin/product', requestOptions);
+                const products = await response.json();
+
+                // Call function to populate the table with fetched products
+                populateTable(products?.data);
+            } catch (error) {
+                console.error('Error fetching products:', error);
+            }
+        }
+
+        // Function to populate the table dynamically
+        function populateTable(products) {
+            const tableBody = document.getElementsByClassName('maindiv1')[0];
+            tableBody.innerHTML = '';  // Clear any existing rows
+
+            products.forEach((product, index) => {
+                // Create a new row for each product
+                const row = document.createElement('div');
+                row.className = "childdiv";
+
+
+                // Create the cells for the product details
+                row.innerHTML = `
+                    <div>
+                        <img class="imgpowder" src="${product.ImageUrl}">
+                    </div>
+                    <div>
+                        <p class="p2">${product.Name}</p>
+                        <h1 class="rupee"><i class="fa-solid fa-indian-rupee-sign"></i> ${product.Price} only</h1>
+                    </div>
+                    <div>
+                        <a href="html/product.html"><button class="prodbtn">shop</button></a>
+                    </div>
+                `;
+
+                // Append the row to the table body
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fetch products when the page loads
+        window.onload = fetchProducts;
+    </script>
+</body>
+
+</html>

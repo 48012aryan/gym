@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="images/protein.png">
+    <link rel="stylesheet" href="css/login.css">
+
+
+    <title>Login Page</title>
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <form action="#" method="post" id="loginForm">
+            <div class="input-group">
+                <label for="username">Username:</label>
+                <input class="input" type="text" id="username" name="username" required placeholder="Enter the name">
+            </div>
+            <div class="input-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required placeholder="Enter the name">
+            </div>
+            <button class="btn" type="submit" class="login-btn">Login</button><br>
+            <span class="span">Registration:</span>
+            <a class="acher" href="registration.html">sing in</a><br><br>
+
+            <span class="span">Forget password:</span>
+            <a class="acher" href="forget.html">forget</a>
+        </form>
+    </div>
+
+    <script type="module">
+        import { saveTokens } from './js/auth.js';
+
+        document.querySelector('.btn').addEventListener("click", (e) => {
+            e.preventDefault();
+
+            const form = document.getElementById('loginForm');
+            const formData = new FormData(form);
+
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            fetch('http://localhost:8000/api/v1/users/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data) // Send the form data as JSON
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json(); // Parse JSON response
+                })
+                .then(result => {
+                    console.log('Success:', result);
+
+                    saveTokens(result.data.accessToken, result.data.refreshToken);
+
+                    // alert('Login successful!');
+                    window.location.href = "index.html";
+                    // Handle the success response here (e.g., redirect)
+                })
+                .catch(error => {
+                    alert("password isn't valid");
+                    console.error('Error:', error);
+                    // Handle the error here (e.g., display error message)
+                });
+        });
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url(/images/passwordimg.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+
+}
+
+.container {
+    width: 80%;
+    margin: 100px auto;
+    padding: 60px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.3);
+
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #333;
+    font-family: "Gowun Batang", serif;
+    font-size: 40px;
+    font-family: "Montserrat", sans-serif;
+}
+
+h2 {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Product Form Section */
+.product-form-section {
+    margin-bottom: 40px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+
+}
+
+form button {
+    margin-left: 45%;
+    margin-top: 20px;
+    width: 150px;
+    padding: 17px;
+    background-color: rgb(110, 86, 86);
+    color: white;
+    border: none;
+    border-radius: 23px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+form button:hover {
+    opacity: 0.9;
+    transition: 0.5s;
+}
+
+/* Product List Section */
+.product-list-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th,
+table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+table th {
+    background-color: #f8f8f8;
+}
+
+table td img {
+    width: 50px;
+    height: auto;
+    border-radius: 4px;
+}
+
+table td button {
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    border-radius: 4px;
+}
+
+.edit-btn {
+    background-color: #5bc0de;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background-color: #d9534f;
+}
+
+.edit-btn:hover {
+    background-color: #46b8da;
+}
+
+.delete-btn:hover {
+    background-color: #c9302c;
+}
